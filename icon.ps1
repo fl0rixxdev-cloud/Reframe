@@ -1,0 +1,18 @@
+Add-Type -AssemblyName System.Drawing
+$ms=[IO.MemoryStream]::new()
+$b=[Drawing.Bitmap]::new(128,128)
+$g=[Drawing.Graphics]::FromImage($b)
+$g.SmoothingMode='AntiAlias'
+$brush=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(23,24,26))
+$p=[Drawing.Drawing2D.GraphicsPath]::new()
+$p.AddArc(4,4,54,54,180,90);$p.AddArc(70,4,54,54,270,90);$p.AddArc(70,70,54,54,0,90);$p.AddArc(4,70,54,54,90,90);$p.CloseFigure()
+$g.FillPath($brush,$p)
+$orange=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(255,120,67))
+$g.FillRectangle($orange,23,23,62,16)
+$g.FillRectangle($orange,23,23,16,62)
+$g.FillRectangle($orange,43,89,62,16)
+$g.FillRectangle($orange,89,43,16,62)
+$g.FillRectangle([Drawing.Brushes]::FloralWhite,51,51,26,26)
+$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png)
+$w=[IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot\src\reframe.ico"))
+$w.Write([byte[]]@(0,0,1,0,1,0,128,128,0,0,1,0,32,0));$w.Write([int]$ms.Length);$w.Write([int]22);$w.Write($ms.ToArray());$w.Close();$g.Dispose();$b.Dispose()

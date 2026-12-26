@@ -1,0 +1,16 @@
+/nostdlib+
+/unsafe+
+/target:winexe
+/platform:x64
+/optimize+
+/utf8output
+/codepage:65001
+/nologo
+/langversion:latest
+/deterministic
+/win32manifest:src\app.manifest
+/win32icon:src\reframe.ico
+/resource:src\Shell.xaml,Shell.xaml
+/out:out\Reframe.exe
+src\*.cs
+tests\*.cs

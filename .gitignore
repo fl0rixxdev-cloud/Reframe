@@ -1,0 +1,9 @@
+/out/
+/Data/
+/portable.flag
+*.user
+*.suo
+.vs/
+__pycache__/
+Reframe-check.txt
+Reframe-selfcheck.txt
